@@ -20,7 +20,7 @@ function SellingAssistant() {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
 
-  // Demo market data
+  
   const quantity = 50;
   const crop = "Tomato";
 
@@ -55,7 +55,7 @@ function SellingAssistant() {
     calculateProfit(current) > calculateProfit(best) ? current : best
   );
 
-  // Translations
+
   const translations = {
     en: {
       title: "AI Selling Assistant",
@@ -96,7 +96,7 @@ function SellingAssistant() {
 
   const t = translations[language];
 
-  // Reset welcome message when global language changes
+  
   useEffect(() => {
     setMessages([
       {
@@ -106,7 +106,7 @@ function SellingAssistant() {
     ]);
   }, [language]);
 
-  // Demo response engine
+  
   const getResponse = (question) => {
     const q = question.toLowerCase();
     const isKannada = language === "kn";
@@ -194,7 +194,7 @@ function SellingAssistant() {
     <div className="min-h-screen bg-[#F8FAF5] px-6 py-10">
       <div className="max-w-4xl mx-auto">
 
-        {/* Back Navigation */}
+        
         <motion.div
           initial={{ opacity: 0, x: -15 }}
           animate={{ opacity: 1, x: 0 }}
@@ -209,7 +209,7 @@ function SellingAssistant() {
           </Link>
         </motion.div>
 
-        {/* Header */}
+        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -231,7 +231,7 @@ function SellingAssistant() {
           </div>
         </motion.div>
 
-        {/* Bilingual Support Identity */}
+        
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -265,7 +265,7 @@ function SellingAssistant() {
           </span>
         </motion.div>
 
-        {/* Chat Container */}
+        
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
@@ -273,7 +273,7 @@ function SellingAssistant() {
           className="bg-white border border-gray-100 rounded-3xl shadow-sm overflow-hidden"
         >
 
-          {/* Chat Header */}
+          
           <div className="bg-green-900 text-white p-5 flex items-center gap-3">
             <div className="bg-green-800 p-2 rounded-full">
               <Sprout size={22} />
@@ -294,7 +294,7 @@ function SellingAssistant() {
             </span>
           </div>
 
-          {/* Messages */}
+          
           <div className="p-6 min-h-[380px] max-h-[480px] overflow-y-auto space-y-6">
 
             {messages.map((msg, index) => (
@@ -341,7 +341,7 @@ function SellingAssistant() {
 
           </div>
 
-          {/* Suggested Questions */}
+          
           <div className="px-6 pb-5">
 
             <div className="flex items-center gap-2 text-gray-500 text-sm mb-3">
@@ -377,7 +377,7 @@ function SellingAssistant() {
 
           </div>
 
-          {/* Message Input */}
+          
           <div className="border-t border-gray-100 p-5">
 
             <form
@@ -427,7 +427,7 @@ function SellingAssistant() {
 
         </motion.div>
 
-        {/* Demo Disclaimer */}
+        
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

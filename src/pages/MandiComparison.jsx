@@ -134,7 +134,7 @@ function MandiComparison() {
 
       <div className="max-w-7xl mx-auto">
 
-        {/* Heading */}
+        
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -158,7 +158,7 @@ function MandiComparison() {
           </p>
         </motion.div>
 
-        {/* Farmer Information */}
+        
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -207,7 +207,7 @@ function MandiComparison() {
           </div>
         </motion.div>
 
-        {/* Mandi Cards */}
+        
         <div className="grid md:grid-cols-3 gap-6">
 
           {mandis.map((mandi, index) => (
@@ -334,7 +334,7 @@ function MandiComparison() {
 
         </div>
 
-        {/* Recommendation Summary */}
+        
         <motion.div
           initial={{
             opacity: 0,

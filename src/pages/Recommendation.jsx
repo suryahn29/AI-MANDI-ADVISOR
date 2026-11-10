@@ -103,13 +103,9 @@ function Recommendation() {
     `₹${Math.round(value).toLocaleString("en-IN")}`;
 
   const mandiName =
-    language === "kn"
-      ? mandi.kannadaName || mandi.name
-      : mandi.name;
+    language === "kn" ? mandi.kannadaName || mandi.name : mandi.name;
 
-  // Illustrative price variation assumptions.
-  // These will eventually come from the backend scenario engine.
-  const priceVariation = 0.10;
+  const priceVariation = 0.1;
 
   const scenarioCharges = mandi.transport + mandi.otherCharges;
 
@@ -159,11 +155,11 @@ function Recommendation() {
   });
 
   const expectedScenario = scenarios.find(
-    (scenario) => scenario.key === "expected"
+    (scenario) => scenario.key === "expected",
   );
 
   const pessimisticScenario = scenarios.find(
-    (scenario) => scenario.key === "pessimistic"
+    (scenario) => scenario.key === "pessimistic",
   );
 
   const potentialDownside =
@@ -198,7 +194,6 @@ function Recommendation() {
   return (
     <div className="min-h-screen bg-[#F8FAF5] px-6 py-12">
       <div className="max-w-5xl mx-auto">
-
         {/* Header */}
         <motion.div
           variants={fadeUp}
@@ -223,7 +218,6 @@ function Recommendation() {
           </p>
         </motion.div>
 
-        {/* Recommended Mandi */}
         <motion.div
           initial={{
             opacity: 0,
@@ -245,9 +239,7 @@ function Recommendation() {
             </span>
           </div>
 
-          <h2 className="text-3xl md:text-4xl font-bold mb-3">
-            {mandiName}
-          </h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-3">{mandiName}</h2>
 
           <p className="flex items-center gap-2 text-green-200 mb-8">
             <MapPin size={18} />
@@ -275,13 +267,9 @@ function Recommendation() {
             </motion.div>
 
             <motion.div variants={itemVariants}>
-              <p className="text-green-200 text-sm">
-                {t("distance")}
-              </p>
+              <p className="text-green-200 text-sm">{t("distance")}</p>
 
-              <h3 className="text-2xl font-bold mt-2">
-                {mandi.distance} km
-              </h3>
+              <h3 className="text-2xl font-bold mt-2">{mandi.distance} km</h3>
 
               <p className="text-green-200 text-xs">
                 {language === "kn" ? "ನಿಮ್ಮ ಗ್ರಾಮದಿಂದ" : "From your village"}
@@ -289,13 +277,9 @@ function Recommendation() {
             </motion.div>
 
             <motion.div variants={itemVariants}>
-              <p className="text-green-200 text-sm">
-                {t("availableQuantity")}
-              </p>
+              <p className="text-green-200 text-sm">{t("availableQuantity")}</p>
 
-              <h3 className="text-2xl font-bold mt-2">
-                {farmer.quantity} Q
-              </h3>
+              <h3 className="text-2xl font-bold mt-2">{farmer.quantity} Q</h3>
 
               <p className="text-green-200 text-xs">
                 {language === "kn" ? "ಲಭ್ಯವಿರುವ ಬೆಳೆ" : "Available produce"}
@@ -304,7 +288,6 @@ function Recommendation() {
           </motion.div>
         </motion.div>
 
-        {/* Earnings Breakdown */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -324,17 +307,21 @@ function Recommendation() {
             animate="visible"
             className="space-y-5"
           >
-            <motion.div variants={itemVariants} className="flex justify-between items-center">
-              <span className="text-gray-600">
-                {t("grossRevenue")}
-              </span>
+            <motion.div
+              variants={itemVariants}
+              className="flex justify-between items-center"
+            >
+              <span className="text-gray-600">{t("grossRevenue")}</span>
 
               <span className="font-semibold text-gray-900">
                 {formatCurrency(mandi.grossRevenue)}
               </span>
             </motion.div>
 
-            <motion.div variants={itemVariants} className="flex justify-between items-center">
+            <motion.div
+              variants={itemVariants}
+              className="flex justify-between items-center"
+            >
               <span className="text-gray-600 flex items-center gap-2">
                 <Truck size={18} />
                 {t("transportation")}
@@ -345,10 +332,11 @@ function Recommendation() {
               </span>
             </motion.div>
 
-            <motion.div variants={itemVariants} className="flex justify-between items-center">
-              <span className="text-gray-600">
-                {t("otherCharges")}
-              </span>
+            <motion.div
+              variants={itemVariants}
+              className="flex justify-between items-center"
+            >
+              <span className="text-gray-600">{t("otherCharges")}</span>
 
               <span className="font-semibold text-red-600">
                 - {formatCurrency(mandi.otherCharges)}
@@ -361,9 +349,7 @@ function Recommendation() {
             >
               <div className="flex justify-between items-center">
                 <div>
-                  <p className="text-gray-500 text-sm">
-                    {t("netEarnings")}
-                  </p>
+                  <p className="text-gray-500 text-sm">{t("netEarnings")}</p>
 
                   <motion.p
                     initial={{ opacity: 0 }}
@@ -386,7 +372,6 @@ function Recommendation() {
           </motion.div>
         </motion.div>
 
-        {/* Market Price Risk Analysis */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -397,7 +382,10 @@ function Recommendation() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <ChartNoAxesColumnIncreasing className="text-green-800" size={23} />
+                <ChartNoAxesColumnIncreasing
+                  className="text-green-800"
+                  size={23}
+                />
 
                 <h2 className="text-xl font-bold text-gray-900">
                   {language === "kn"
@@ -414,7 +402,9 @@ function Recommendation() {
             </div>
 
             <span className="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 rounded-full px-3 py-2 w-fit">
-              {language === "kn" ? "ಮಾದರಿ ಸನ್ನಿವೇಶಗಳು" : "Illustrative Scenarios"}
+              {language === "kn"
+                ? "ಮಾದರಿ ಸನ್ನಿವೇಶಗಳು"
+                : "Illustrative Scenarios"}
             </span>
           </div>
 
@@ -426,9 +416,7 @@ function Recommendation() {
               return (
                 <motion.div
                   key={scenario.key}
-                  initial={
-                    shouldReduceMotion ? false : { opacity: 0, y: 15 }
-                  }
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     duration: 0.4,
@@ -437,7 +425,9 @@ function Recommendation() {
                   className={`border rounded-2xl p-5 ${styles.card}`}
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <span className={`text-xs font-semibold px-3 py-1.5 rounded-full ${styles.badge}`}>
+                    <span
+                      className={`text-xs font-semibold px-3 py-1.5 rounded-full ${styles.badge}`}
+                    >
                       {scenario.label}
                     </span>
 
@@ -484,7 +474,6 @@ function Recommendation() {
             })}
           </div>
 
-          {/* Potential Downside */}
           <div className="mt-6 bg-red-50 border border-red-100 rounded-2xl p-5">
             <div className="flex items-start gap-3">
               <div className="bg-red-100 p-2 rounded-xl">
@@ -514,7 +503,6 @@ function Recommendation() {
           </p>
         </motion.div>
 
-        {/* AI Market Insight */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -540,7 +528,9 @@ function Recommendation() {
                   </h2>
 
                   <span className="text-[10px] uppercase tracking-wider bg-green-500/20 text-green-100 border border-green-300/20 px-2 py-1 rounded-full">
-                    {language === "kn" ? "ಸ್ಮಾರ್ಟ್ ವಿಶ್ಲೇಷಣೆ" : "Smart Analysis"}
+                    {language === "kn"
+                      ? "ಸ್ಮಾರ್ಟ್ ವಿಶ್ಲೇಷಣೆ"
+                      : "Smart Analysis"}
                   </span>
                 </div>
 
@@ -606,7 +596,6 @@ function Recommendation() {
           </div>
         </motion.div>
 
-        {/* Explanation */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -624,7 +613,10 @@ function Recommendation() {
             animate="visible"
             className="space-y-4"
           >
-            <motion.div variants={itemVariants} className="flex items-start gap-3">
+            <motion.div
+              variants={itemVariants}
+              className="flex items-start gap-3"
+            >
               <CheckCircle className="text-green-600 mt-1 shrink-0" size={20} />
 
               <p className="text-gray-600">
@@ -634,7 +626,10 @@ function Recommendation() {
               </p>
             </motion.div>
 
-            <motion.div variants={itemVariants} className="flex items-start gap-3">
+            <motion.div
+              variants={itemVariants}
+              className="flex items-start gap-3"
+            >
               <CheckCircle className="text-green-600 mt-1 shrink-0" size={20} />
 
               <p className="text-gray-600">
@@ -644,7 +639,10 @@ function Recommendation() {
               </p>
             </motion.div>
 
-            <motion.div variants={itemVariants} className="flex items-start gap-3">
+            <motion.div
+              variants={itemVariants}
+              className="flex items-start gap-3"
+            >
               <CheckCircle className="text-green-600 mt-1 shrink-0" size={20} />
 
               <p className="text-gray-600">
@@ -656,7 +654,6 @@ function Recommendation() {
           </motion.div>
         </motion.div>
 
-        {/* Voice Recommendation */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -680,10 +677,13 @@ function Recommendation() {
               : "Listen to your selling recommendation in Kannada."}
           </p>
 
-          <ListenRecommendation farmer={farmer} mandi={mandi} language={language} />
+          <ListenRecommendation
+            farmer={farmer}
+            mandi={mandi}
+            language={language}
+          />
         </motion.div>
 
-        {/* Navigation */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -697,7 +697,9 @@ function Recommendation() {
             className="inline-flex items-center gap-2 text-green-800 font-semibold hover:text-green-950 transition"
           >
             <ArrowLeft size={18} />
-            {language === "kn" ? "ಮಂಡಿಗಳಿಗೆ ಹಿಂತಿರುಗಿ" : "Back to Mandi Comparison"}
+            {language === "kn"
+              ? "ಮಂಡಿಗಳಿಗೆ ಹಿಂತಿರುಗಿ"
+              : "Back to Mandi Comparison"}
           </Link>
 
           <Link
@@ -714,7 +716,6 @@ function Recommendation() {
             ? "ಈ ಆದಾಯವು ಮಾದರಿ ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಮತ್ತು ಅಂದಾಜು ವೆಚ್ಚಗಳನ್ನು ಆಧರಿಸಿದೆ."
             : "Earnings are estimates based on illustrative market data and assumed expenses."}
         </p>
-
       </div>
     </div>
   );

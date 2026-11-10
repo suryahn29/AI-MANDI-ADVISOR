@@ -70,7 +70,6 @@ function FarmerInput() {
 
       <div className="max-w-3xl mx-auto">
 
-        {/* Heading */}
         <motion.div
           variants={itemVariants}
           initial="hidden"
@@ -92,7 +91,6 @@ function FarmerInput() {
           </p>
         </motion.div>
 
-        {/* Form Card */}
         <motion.div
           initial={{
             opacity: 0,
@@ -109,7 +107,6 @@ function FarmerInput() {
           className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8"
         >
 
-          {/* Voice Input */}
           <motion.button
             type="button"
             onClick={() => setVoiceOpen(true)}
@@ -144,7 +141,6 @@ function FarmerInput() {
             animate="visible"
           >
 
-            {/* Crop */}
             <motion.div variants={itemVariants}>
               <label className="block font-semibold text-gray-700 mb-2">
                 {t("crop")}
@@ -183,7 +179,6 @@ function FarmerInput() {
               </select>
             </motion.div>
 
-            {/* Quantity */}
             <motion.div variants={itemVariants}>
               <label className="block font-semibold text-gray-700 mb-2">
                 {t("quantity")}
@@ -217,7 +212,6 @@ function FarmerInput() {
               </div>
             </motion.div>
 
-            {/* Village */}
             <motion.div variants={itemVariants}>
               <label className="block font-semibold text-gray-700 mb-2">
                 {t("village")}
@@ -245,7 +239,7 @@ function FarmerInput() {
               </div>
             </motion.div>
 
-            {/* District */}
+          
             <motion.div variants={itemVariants}>
               <label className="block font-semibold text-gray-700 mb-2">
                 {t("district")}
@@ -271,7 +265,7 @@ function FarmerInput() {
               </select>
             </motion.div>
 
-            {/* Submit */}
+            
             <motion.button
               type="submit"
               whileHover={

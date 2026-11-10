@@ -57,7 +57,7 @@ function Home() {
   return (
     <div className="min-h-screen bg-[#F8FAF5]">
 
-      {/* Hero Section */}
+      
       <section className="max-w-7xl mx-auto px-6 py-20">
 
         <div className="grid md:grid-cols-2 gap-16 items-center">
@@ -88,7 +88,7 @@ function Home() {
               {t("homeDescription")}
             </p>
 
-            {/* Voice Button */}
+            
             <button
               type="button"
               onClick={() => setVoiceOpen(true)}
@@ -102,7 +102,7 @@ function Home() {
               Speak in Kannada and find the best selling opportunities.
             </p>
 
-            {/* Manual Input */}
+            
             <Link
               to="/input"
               className="inline-flex items-center gap-2 border border-green-800 text-green-800 hover:bg-green-50 px-7 py-3 rounded-xl font-semibold transition-all"
@@ -113,7 +113,7 @@ function Home() {
 
           </motion.div>
 
-          {/* Right Visual */}
+          
           <motion.div
             initial={{
               opacity: 0,
@@ -199,7 +199,6 @@ function Home() {
 
       </section>
 
-      {/* Features Section */}
       <section className="max-w-7xl mx-auto px-6 pb-20">
 
         <motion.div
